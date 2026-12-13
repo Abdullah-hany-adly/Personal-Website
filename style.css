@@ -1,0 +1,183 @@
+/* Variables */
+
+:root {
+  --container-width: 150rem;
+  --gutter: 2rem;
+
+  --color-black: black;
+  --color-white: white;
+  --color-blue: #2374e1;
+  --color-light-blue: #1d9bf0;
+  --color-darker-blue: #0a66c2;
+  --color-red: #f00;
+  --color-green: #03a696;
+  --color-grey: rgb(200, 200, 200);
+  --color-dark-green: #42959b;
+
+  --background-color: var(--color-white);
+  --text-color: var(--color-black);
+  --image-box-color: var(--color-black);
+  --link-bg-color: var(--color-black);
+  --color-input-border: var(--color-black);
+
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semi-bold: 600;
+  --font-weight-bold: 700;
+
+  --font-family-raleway: "Raleway", sans-serif;
+  --font-family-Poppins: "Poppins", sans-serif;
+
+  --font-size-70: 7rem;
+  --font-size-65: 6.5rem;
+  --font-size-40: 4rem;
+  --font-size-38: 3.8rem;
+  --font-size-24: 2.4rem;
+  --font-size-22: 2.2rem;
+  --font-size-20: 2rem;
+  --font-size-18: 1.8rem;
+  --font-size-15: 1.5rem;
+
+  --transition-time: 0.5s;
+}
+
+/* Variable End */
+
+/* CSS Reset */
+
+* {
+  margin: 0;
+  padding: 0;
+  font: inherit;
+}
+
+*,
+*::after,
+*::before {
+  box-sizing: border-box;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+/* Reset End */
+
+/* Body Config */
+
+body {
+  font-size: var(--font-size-15);
+  font-family: var(--font-family-raleway);
+}
+
+/* Config End */
+
+/* Container Config */
+
+.container {
+  margin: 0 auto;
+  max-width: var(--container-width);
+}
+/* Config End */
+
+/* Header Config */
+
+.header {
+  padding: 3rem;
+  display: flex;
+  justify-content: center;
+  position: relative;
+  align-items: center;
+}
+
+.header::before {
+  content: "";
+  position: absolute;
+  height: 100%;
+  width: 100vw;
+  border-bottom: 0.1rem solid var(--color-input-border);
+  top: 0;
+  z-index: -1;
+}
+
+.navigation__list {
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-links:link,
+.nav-links:visited {
+  text-decoration: none;
+  font-weight: var(--font-weight-medium);
+}
+
+.nav-links:hover,
+.nav-links:active {
+  text-decoration: underline;
+  color: var(--text-color);
+}
+
+.nav-links:active {
+  font-weight: var(--font-weight-regular);
+}
+
+.theme__changer {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-left: auto;
+}
+
+.theme__title {
+  font-family: var(--font-family-raleway);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-18);
+}
+
+.change__theme__button {
+  display: none;
+}
+
+.change__theme__label {
+  display: block;
+  position: relative;
+  background-color: var(--color-black);
+  border-radius: 4rem;
+  width: 5rem;
+  height: 2.3rem;
+  padding: 0.2rem 0.4rem;
+  transition: 0.3s;
+}
+.change__theme__label::after {
+  content: "";
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  display: block;
+  background-color: var(--color-white);
+}
+
+.change__theme__button:checked + .change__theme__label {
+  background-color: var(--color-white);
+  transform: translateX(-2.1rem);
+}
+
+.change__theme__button:checked + .change__theme__label::after {
+  transform: translateX(2.1rem);
+  transition: 0.3s;
+  background-color: var(--color-green);
+}
+
+/* Config End */
